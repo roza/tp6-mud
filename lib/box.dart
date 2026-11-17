@@ -1,4 +1,5 @@
 import 'thing.dart';
+import 'package:mud/exceptions.dart';
 
 /// Une boite qui peut contenir des choses.
 class Box {
@@ -14,8 +15,12 @@ class Box {
 
   bool contains(Thing thing) => _contents.contains(thing);
 
-  /// Retire [thing] de la boite. Renvoie `false` s'il n'y était pas.
-  bool remove(Thing thing) => _contents.remove(thing);
+  /// Retire [thing] de la boite. Emet une Exception s'il n'y était pas.
+void remove(Thing thing) {
+  if (!_contents.remove(thing)) {
+    throw ThingNotFoundException(thing);
+  }
+}
 
   bool get isOpen => _open;
 
@@ -41,7 +46,8 @@ class Box {
   /// Ajoute [thing] seulement si la boite est ouverte et qu'il y a la place.
   /// Renvoie `true` si l'ajout a eu lieu.
   bool actionAdd(Thing thing) {
-    if (!isOpen || !hasRoomFor(thing)) return false;
+    if (!isOpen) throw BoxClosedException();
+    if (!hasRoomFor(thing)) NoRoomException(thing);
     add(thing);
     return true;
   }

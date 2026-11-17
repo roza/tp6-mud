@@ -1,5 +1,6 @@
 import 'package:mud/box.dart';
 import 'package:mud/thing.dart';
+import 'package:mud/exceptions.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -23,16 +24,18 @@ void main() {
       expect(b.contains(t), isTrue);
     });
 
-    test('remove retire la chose', () {
-      final b = Box();
-      final t = Thing('truc');
-      b.add(t);
-      expect(b.remove(t), isTrue);
-      expect(b.contains(t), isFalse);
-    });
-
-    test('remove renvoie false si la chose est absente', () {
-      expect(Box().remove(Thing('truc')), isFalse);
+test('remove retire la chose', () {
+  final b = Box();
+  final t = Thing('truc');
+  b.add(t);
+  b.remove(t);
+  expect(b.contains(t), isFalse);
+});
+test('remove lève une exception si la chose est absente', () {
+  final b = Box();
+  expect(
+  () => b.remove(Thing('truc')),throwsA(isA<ThingNotFoundException>()),
+);
     });
   });
 
@@ -103,17 +106,17 @@ void main() {
       expect(b.contains(t), isTrue);
     });
 
-    test("échoue s'il n'y a pas la place", () {
+    test("lève NoRoomException s'il n'y a pas la place", () {
       final b = Box(capacity: 2);
       final t = Thing('t', volume: 3);
-      expect(b.actionAdd(t), isFalse);
+      expect(() => b.actionAdd(t), throwsA(isA<NoRoomException>()));
       expect(b.contains(t), isFalse);
     });
 
     test('échoue si la boite est fermée', () {
       final b = Box(open: false);
       final t = Thing('t');
-      expect(b.actionAdd(t), isFalse);
+      expect(() => b.actionAdd(t), throwsA(isA<BoxClosedException>()));
       expect(b.contains(t), isFalse);
     });
   });
