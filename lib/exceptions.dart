@@ -1,5 +1,6 @@
 import 'thing.dart';
 
+/// Mère de toutes les exceptions du MUD
 abstract class MudException implements Exception{
     final String message;
 

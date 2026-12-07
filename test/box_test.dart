@@ -31,13 +31,15 @@ test('remove retire la chose', () {
   b.remove(t);
   expect(b.contains(t), isFalse);
 });
-test('remove lève une exception si la chose est absente', () {
+
+test('remove lève ThingNotFoundException si la chose est absente', () {
   final b = Box();
   expect(
-  () => b.remove(Thing('truc')),throwsA(isA<ThingNotFoundException>()),
-);
-    });
-  });
+  () => b.remove(Thing('truc')),
+  throwsA(isA<ThingNotFoundException>()),
+    );
+    });// fin test
+  }); // fin group
 
   group('Box : ouverture', () {
     test('une boite est ouverte par défaut', () {

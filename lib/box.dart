@@ -47,7 +47,7 @@ void remove(Thing thing) {
   /// Renvoie `true` si l'ajout a eu lieu.
   bool actionAdd(Thing thing) {
     if (!isOpen) throw BoxClosedException();
-    if (!hasRoomFor(thing)) NoRoomException(thing);
+    if (!hasRoomFor(thing)) throw NoRoomException(thing);
     add(thing);
     return true;
   }
