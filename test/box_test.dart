@@ -104,7 +104,7 @@ test('remove lève ThingNotFoundException si la chose est absente', () {
     test("ajoute s'il y a la place", () {
       final b = Box(capacity: 5);
       final t = Thing('t', volume: 3);
-      expect(b.actionAdd(t), isTrue);
+      b.actionAdd(t);
       expect(b.contains(t), isTrue);
     });
 
@@ -121,6 +121,18 @@ test('remove lève ThingNotFoundException si la chose est absente', () {
       expect(() => b.actionAdd(t), throwsA(isA<BoxClosedException>()));
       expect(b.contains(t), isFalse);
     });
+    test('Message de exception nomme la Thing', () {
+      final b = Box(capacity: 2);
+      final t = Thing('bouclier', volume: 5);
+      expect(() => b.actionAdd(t), throwsA(isA<NoRoomException>().having(
+        (e) => e.message,
+        'message',
+        'Pas assez de place pour bouclier !',
+      ),
+      ),
+      );
+    });
+    
   });
 
   group('Box : find', () {

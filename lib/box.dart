@@ -15,7 +15,8 @@ class Box {
 
   bool contains(Thing thing) => _contents.contains(thing);
 
-  /// Retire [thing] de la boite. Emet une Exception s'il n'y était pas.
+  /// Retire [thing] de la boite.
+  // Emet une Exception s'il n'y était pas.
 void remove(Thing thing) {
   if (!_contents.remove(thing)) {
     throw ThingNotFoundException(thing);
@@ -45,11 +46,10 @@ void remove(Thing thing) {
 
   /// Ajoute [thing] seulement si la boite est ouverte et qu'il y a la place.
   /// Renvoie `true` si l'ajout a eu lieu.
-  bool actionAdd(Thing thing) {
+  void actionAdd(Thing thing) {
     if (!isOpen) throw BoxClosedException();
     if (!hasRoomFor(thing)) throw NoRoomException(thing);
     add(thing);
-    return true;
   }
 
   /// Cherche une chose par son nom. Renvoie `null` si la boite est fermée
