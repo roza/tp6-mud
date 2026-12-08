@@ -7,6 +7,12 @@ class Thing {
 
   bool hasName(String name) => this.name == name;
 
+  factory Thing.fromJson(Map<String, dynamic> json) {
+    return Thing(json['name'] as String, volume: json['volume'] as int);
+  }
+
+  Map<String, dynamic> toJson() => {'name': name, 'volume': volume};
+
   @override
   String toString() => name;
 }
