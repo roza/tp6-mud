@@ -18,7 +18,9 @@ class Box {
   /// Retire [thing] de la boite.
   // Emet une Exception s'il n'y était pas.
 void remove(Thing thing) {
+  // Si le remove de List est un échec
   if (!_contents.remove(thing)) {
+    // on lève l'exception
     throw ThingNotFoundException(thing);
   }
 }
