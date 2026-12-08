@@ -60,4 +60,10 @@ void remove(Thing thing) {
     if (!isOpen) return null;
     return _contents.where((t) => t.hasName(name)).firstOrNull;
   }
+
+  Map<String, dynamic> toJson() => {
+    'open': isOpen,
+    'capacity': capacity,
+    'contents': _contents.map((t) => t.toJson()).toList(),
+  };
 }

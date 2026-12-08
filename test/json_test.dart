@@ -1,9 +1,10 @@
+import 'package:mud/box.dart';
 import 'package:mud/thing.dart';
 import 'package:test/test.dart';
 
 void main() {
  group('Thing et JSON', (){
-    
+
     test('Thing.toJson', () {
         final t = Thing('épée', volume: 3);
         expect(t.toJson(), equals({'name': 'épée', 'volume': 3}));
@@ -30,6 +31,21 @@ void main() {
             () => Thing.fromJson({'name': 'heaume','volume': 'gros'}), 
             throwsA(isA <FormatException>())
     );
+    });
+});
+
+group('Box et JSON', (){
+    
+    test('Box.toJson', () {
+        final b = Box(capacity: 5);
+        final t = Thing('épée', volume: 3);
+        b.add(t);
+        expect(b.toJson(), equals({
+            'open': true,
+            'capacity' : 5,
+            'contents': [{'name': 'épée', 'volume': 3}],
+        }),
+        );
     });
 });
 }
